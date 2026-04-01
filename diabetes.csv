@@ -1,0 +1,16 @@
+gender,age,hypertension,heart_disease,smoking_history,bmi,HbA1c_level,blood_glucose_level,diabetes
+Male,50,1,0,never,28.5,6.5,140,1
+Female,30,0,0,no_info,22.3,5.2,90,0
+Male,45,1,1,former,31.2,7.1,180,1
+Female,25,0,0,never,19.8,4.8,85,0
+Male,60,1,1,current,33.5,8.0,200,1
+Female,35,0,0,former,26.4,5.5,100,0
+Male,40,0,0,never,27.1,5.8,110,0
+Female,55,1,1,current,30.0,7.5,190,1
+Male,28,0,0,no_info,23.5,5.0,95,0
+Female,48,1,0,former,29.2,6.8,150,1
+Male,52,1,1,current,34.1,8.2,210,1
+Female,22,0,0,never,18.9,4.5,80,0
+Male,37,0,0,former,25.7,5.6,105,0
+Female,44,1,0,current,28.8,6.9,160,1
+Male,63,1,1,former,35.2,8.5,220,1

@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Diabetes Predictor - Premium ML Solution</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: hsl(240, 70%, 65%);
+            --secondary: hsl(340, 70%, 65%);
+            --background: hsl(240, 20%, 5%);
+            --surface: hsl(240, 20%, 12%);
+            --text-main: hsl(0, 0%, 95%);
+            --text-sub: hsl(0, 0%, 70%);
+            --success: hsl(140, 60%, 50%);
+            --danger: hsl(0, 70%, 60%);
+            --glass: hsla(240, 20%, 15%, 0.7);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Inter', sans-serif;
+        }
+
+        body {
+            background-color: var(--background);
+            color: var(--text-main);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 2rem;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        /* Abstract Background Decor */
+        body::before {
+            content: '';
+            position: absolute;
+            top: -10%;
+            left: -10%;
+            width: 40%;
+            height: 40%;
+            background: radial-gradient(circle, var(--primary) 0%, transparent 70%);
+            opacity: 0.15;
+            z-index: -1;
+            filter: blur(80px);
+        }
+
+        body::after {
+            content: '';
+            position: absolute;
+            bottom: -10%;
+            right: -10%;
+            width: 40%;
+            height: 40%;
+            background: radial-gradient(circle, var(--secondary) 0%, transparent 70%);
+            opacity: 0.15;
+            z-index: -1;
+            filter: blur(80px);
+        }
+
+        .container {
+            width: 100%;
+            max-width: 900px;
+            background: var(--glass);
+            backdrop-filter: blur(20px);
+            border: 1px solid hsla(0, 0%, 100%, 0.1);
+            border-radius: 2rem;
+            padding: 3rem;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+            animation: fadeIn 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            background: linear-gradient(to right, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 0.5rem;
+        }
+
+        p.subtitle {
+            color: var(--text-sub);
+            font-size: 1.1rem;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        label {
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: var(--text-sub);
+            margin-left: 0.5rem;
+        }
+
+        input, select {
+            background: hsla(0, 0%, 100%, 0.05);
+            border: 1px solid hsla(0, 0%, 100%, 0.1);
+            color: var(--primary);
+            padding: 1rem;
+            border-radius: 1rem;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+        }
+
+        select option {
+            background: var(--surface);
+            color: var(--primary);
+        }
+
+        input:focus, select:focus {
+            outline: none;
+            border-color: var(--primary);
+            background: hsla(0, 0%, 100%, 0.1);
+            box-shadow: 0 0 0 4px hsla(240, 70%, 65%, 0.1);
+        }
+
+        button {
+            width: 100%;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary) 100%);
+            color: white;
+            padding: 1.2rem;
+            border: none;
+            border-radius: 1rem;
+            font-size: 1.1rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+            box-shadow: 0 10px 20px -5px hsla(240, 70%, 65%, 0.3);
+            margin-top: 1rem;
+        }
+
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 20px 30px -10px hsla(240, 70%, 65%, 0.5);
+            filter: brightness(1.1);
+        }
+
+        .result-card {
+            margin-top: 3rem;
+            padding: 2rem;
+            border-radius: 1.5rem;
+            text-align: center;
+            animation: slideUp 0.5s ease;
+        }
+
+        .result-card.success {
+            background: hsla(140, 60%, 50%, 0.1);
+            border: 1px solid var(--success);
+            color: var(--success);
+        }
+
+        .result-card.danger {
+            background: hsla(0, 70%, 60%, 0.1);
+            border: 1px solid var(--danger);
+            color: var(--danger);
+        }
+
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .result-text {
+            font-size: 1.8rem;
+            font-weight: 700;
+        }
+
+        @media (max-width: 600px) {
+            .container {
+                padding: 1.5rem;
+            }
+            h1 {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container" id="app">
+        <header>
+            <h1>Diabetes Predictor</h1>
+            <p class="subtitle">AI-powered medical assessment platform</p>
+        </header>
+
+        <form action="/predict" method="POST">
+            <div class="form-grid">
+                <!-- Personal Info -->
+                <div class="form-group">
+                    <label for="gender">Gender</label>
+                    <select id="gender" name="gender" required>
+                        <option value="Male">Male</option>
+                        <option value="Female">Female</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="age">Age</label>
+                    <input type="number" id="age" name="age" step="0.1" placeholder="e.g. 45" required>
+                </div>
+
+                <!-- Health History -->
+                <div class="form-group">
+                    <label for="hypertension">Hypertension</label>
+                    <select id="hypertension" name="hypertension" required>
+                        <option value="0">No</option>
+                        <option value="1">Yes</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="heart_disease">Heart Disease</label>
+                    <select id="heart_disease" name="heart_disease" required>
+                        <option value="0">No</option>
+                        <option value="1">Yes</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="smoking_history">Smoking History</label>
+                    <select id="smoking_history" name="smoking_history" required>
+                        <option value="never">Never</option>
+                        <option value="no_info">No Info</option>
+                        <option value="former">Former</option>
+                        <option value="current">Current</option>
+                        <option value="ever">Ever</option>
+                        <option value="not current">Not Current</option>
+                    </select>
+                </div>
+
+                <!-- Metrics -->
+                <div class="form-group">
+                    <label for="bmi">BMI</label>
+                    <input type="number" id="bmi" name="bmi" step="0.1" placeholder="e.g. 25.5" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="HbA1c_level">HbA1c Level</label>
+                    <input type="number" id="HbA1c_level" name="HbA1c_level" step="0.1" placeholder="e.g. 6.5" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="blood_glucose_level">Blood Glucose Level</label>
+                    <input type="number" id="blood_glucose_level" name="blood_glucose_level" step="1" placeholder="e.g. 140" required>
+                </div>
+            </div>
+
+            <button type="submit">Analyze Health Profile</button>
+        </form>
+
+        {% if prediction_text %}
+        <div class="result-card {{ result_class }}">
+            <p class="result-text">{{ prediction_text }}</p>
+        </div>
+        {% endif %}
+    </div>
+</body>
+</html>
